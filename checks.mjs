@@ -32,3 +32,9 @@ for(const slug of ['',...catalog.map(row=>row[4]+'/')]){
 }
 assert.equal(titles.size,catalog.length+1)
 assert.equal(descriptions.size,catalog.length+1)
+
+const {calculate,specs} = (await import('./calculators/calculators.js')).default
+Object.keys(specs).forEach((k,j)=>assert.equal(calculate(k,10,2),[500,5,5,5000,5,500,5,5,1.25,20][j]))
+assert.throws(()=>calculate('pacing',10,0))
+assert.throws(()=>calculate('breakeven',1,1))
+assert.throws(()=>calculate('cpc',-1,2))

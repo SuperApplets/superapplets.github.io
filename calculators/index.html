@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10 free embeddable marketing calculators | SuperApplets</title><meta name="description" content="Preview ten free marketing calculators. Copy a sandboxed HTML embed or install a self-hosted WordPress shortcode plugin."><link rel="canonical" href="https://superapplets.github.io/calculators/"><link rel="stylesheet" href="/style.css"><script defer src="calculators.js"></script></head><body><header><a href="/">SuperApplets</a><a href="https://github.com/SuperApplets/superapplets.github.io/tree/main/calculators">Source code</a></header>
+<main><small>Publisher toolkit</small><h1>Marketing calculators</h1><p>Choose a calculator and a currency label. Test the result on the left and copy the code to your page. Inputs stay in the browser. No backlink or account required.</p>
+<div><label>Calculator<select id="choice"><option value="ctr">Click-through rate</option><option value="cpc">Cost per click</option><option value="cpa">Cost per acquisition</option><option value="cpm">Cost per thousand impressions</option><option value="roas">Return on ad spend</option><option value="conversion">Conversion rate</option><option value="aov">Average order value</option><option value="pacing">Daily budget pacing</option><option value="breakeven">Break-even ROAS</option><option value="budget">Lead target budget</option></select></label><label>Label<select id="currency"><option>USD</option><option>INR</option><option>GBP</option><option>CAD</option><option>AUD</option><option>EUR</option><option>SGD</option></select></label></div>
+<section><div id="preview"></div><label>HTML embed<textarea readonly id="code"></textarea><button type="button" id="copy">Copy HTML</button></label></section>
+<h2>Run it on WordPress</h2><p><a href="Agency-Calculators.zip">Download Agency Calculators 1.0.0</a> and test on staging. Activate the plugin and paste the following into a Shortcode block.</p><pre id="short" style="white-space:pre-wrap"></pre>
+<p>The WordPress plugin serves its own script locally. An iframe loads the widget from GitHub Pages. A currency selection changes the label only. Calculations use the values entered without exchange-rate conversion.</p>
+</main><script>
+const get=id=>document.getElementById(id)
+function refresh(){
+ const key=get('choice').value,c=get('currency').value
+ const widget=document.createElement('sa-calculator')
+ widget.setAttribute('tool',key);widget.setAttribute('currency',c)
+ get('preview').replaceChildren(widget)
+ get('code').value='<iframe title="'+get('choice').selectedOptions[0].textContent+'" src="https://superapplets.github.io/calculators/widget.html?tool='+key+'&amp;currency='+c+'" width="100%" height="470" style="border:0" sandbox="allow-scripts" loading="lazy" referrerpolicy="no-referrer"></iframe>'
+ get('short').textContent='[sa_calculator tool="'+key+'" currency="'+c+'"]'
+ get('copy').textContent='Copy HTML'
+}
+get('choice').onchange=get('currency').onchange=refresh
+get('copy').onclick=async()=>{try{await navigator.clipboard.writeText(get('code').value);get('copy').textContent='Copied'}catch{get('code').select();get('copy').textContent='Press Ctrl+C or Command+C'}}
+refresh()
+</script></body></html>
